@@ -2,12 +2,22 @@ import { useRef, useState } from "react";
 import { FileText, Upload as UploadIcon, X } from "lucide-react";
 import ErrorBanner from "../ui/ErrorBanner";
 import FormField from "../ui/FormField";
+import HelpTip from "../ui/HelpTip";
 import {
   CONSENT_PURPOSE_LABELS,
+  CONSENT_PURPOSE_SCOPE,
   type ConsentPurpose,
   type ConsentStatus,
 } from "../../types/patient";
 import { isMinorOnChileDay } from "../../utils/age";
+import { HELP } from "../../utils/helpTexts";
+
+// Documento firmado que respalda cada finalidad; al subirlo, el backend
+// registra el consentimiento por su cuenta (documents.service).
+const CONSENT_DOC_TYPE: Record<ConsentPurpose, string> = {
+  TREATMENT: "INFORMED_CONSENT",
+  TELEMEDICINE: "TELEMED_AGREEMENT",
+};
 
 export interface StagedDocument {
   file: File;
@@ -63,6 +73,13 @@ export default function PatientForm({
 }: PatientFormProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [nextDocType, setNextDocType] = useState("INFORMED_CONSENT");
+  // Finalidades marcadas sin el documento firmado que las respalda: el
+  // consentimiento queda otorgado igual, pero sin evidencia adjunta.
+  const missingConsentDocs = (Object.keys(CONSENT_PURPOSE_LABELS) as ConsentPurpose[]).filter(
+    (purpose) =>
+      consents[purpose] &&
+      !stagedDocuments.some((doc) => doc.type === CONSENT_DOC_TYPE[purpose]),
+  );
   return (
     <div className="card mb-6">
       <div className="flex items-center justify-between mb-4">
@@ -170,7 +187,11 @@ export default function PatientForm({
             onChange={(e) => onChange({ ...form, treatingDoctor: e.target.value })}
           />
         </FormField>
-        <FormField id="patient-defaultSessionAmount" label="Monto de sesión por defecto (CLP)">
+        <FormField
+          id="patient-defaultSessionAmount"
+          label="Monto de sesión por defecto (CLP)"
+          help={HELP.sessionAmount}
+        >
           <input
             id="patient-defaultSessionAmount"
             type="number"
@@ -192,7 +213,23 @@ export default function PatientForm({
             subirán consentimientos adjuntos.
           </p>
         )}
-        <div className="flex flex-wrap items-center gap-6 pt-2">
+      </div>
+
+      <fieldset
+        className="mt-4 pt-4 border-t border-slate-100"
+        aria-labelledby="patient-consents-title"
+      >
+        <div className="flex items-center gap-1 mb-1">
+          <p id="patient-consents-title" className="font-medium text-slate-700 text-sm">
+            Consentimiento informado
+          </p>
+          <HelpTip label="Consentimiento informado">{HELP.patientConsents}</HelpTip>
+        </div>
+        <p className="text-xs text-slate-500 mb-3">
+          Marca solo los consentimientos que el paciente ya firmó. No indica la modalidad de
+          atención.
+        </p>
+        <div className="flex flex-wrap items-center gap-6">
           {(Object.keys(CONSENT_PURPOSE_LABELS) as ConsentPurpose[]).map((purpose) => (
             <label
               key={purpose}
@@ -206,14 +243,28 @@ export default function PatientForm({
                 }
                 className="rounded-sm"
               />
-              {CONSENT_PURPOSE_LABELS[purpose]}
+              Firmó consentimiento {CONSENT_PURPOSE_SCOPE[purpose]}
             </label>
           ))}
         </div>
-      </div>
+        {missingConsentDocs.length > 0 && (
+          <p
+            role="note"
+            className="mt-3 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 text-xs text-amber-700 dark:text-amber-300"
+          >
+            Marcaste el consentimiento{" "}
+            {missingConsentDocs.map((p) => CONSENT_PURPOSE_SCOPE[p]).join(" y ")} pero no adjuntaste el
+            documento firmado. Quedará registrado como otorgado; adjunta
+            el documento abajo para respaldarlo.
+          </p>
+        )}
+      </fieldset>
 
       <div className="mt-4 pt-4 border-t border-slate-100">
-        <p className="font-medium text-slate-700 text-sm mb-3">Documentos legales</p>
+        <div className="flex items-center gap-1 mb-3">
+          <p className="font-medium text-slate-700 text-sm">Documentos legales</p>
+          <HelpTip label="Documentos legales">{HELP.patientDocuments}</HelpTip>
+        </div>
         {stagedDocuments.length === 0 ? (
           <p className="text-xs text-slate-500 mb-3">Sin documentos adjuntados.</p>
         ) : (

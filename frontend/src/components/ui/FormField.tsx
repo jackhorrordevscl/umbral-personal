@@ -1,4 +1,5 @@
 import { AlertCircle } from "lucide-react";
+import HelpTip from "./HelpTip";
 import {
   Children,
   cloneElement,
@@ -13,6 +14,8 @@ interface FormFieldProps {
   label: string;
   required?: boolean;
   error?: string;
+  /** Texto de ayuda: muestra un ícono "?" junto a la etiqueta. */
+  help?: ReactNode;
   /** Clases del wrapper (ej. "md:col-span-2" para campos anchos). */
   className?: string;
   children: ReactNode;
@@ -33,6 +36,7 @@ export default function FormField({
   label,
   required,
   error,
+  help,
   className = "",
   children,
 }: FormFieldProps) {
@@ -65,13 +69,16 @@ export default function FormField({
 
   return (
     <div className={className}>
-      <label
-        htmlFor={id}
-        className="block text-xs font-medium text-slate-600 mb-1"
-      >
-        {label}
-        {required && " *"}
-      </label>
+      <div className="flex items-center gap-1 mb-1">
+        <label
+          htmlFor={id}
+          className="block text-xs font-medium text-slate-600"
+        >
+          {label}
+          {required && " *"}
+        </label>
+        {help && <HelpTip label={label}>{help}</HelpTip>}
+      </div>
       {content}
       {error && (
         <p
