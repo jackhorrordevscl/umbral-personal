@@ -7,6 +7,13 @@ export const CONSENT_PURPOSE_LABELS: Record<ConsentPurpose, string> = {
   TELEMEDICINE: "Telemedicina",
 };
 
+// Complemento de "Firmó consentimiento ..." en las casillas: deja claro que
+// marcan un consentimiento firmado, no la modalidad de atención.
+export const CONSENT_PURPOSE_SCOPE: Record<ConsentPurpose, string> = {
+  TREATMENT: "para atención presencial",
+  TELEMEDICINE: "para telemedicina",
+};
+
 export const EMPTY_CONSENTS: ConsentStatus = {
   TREATMENT: false,
   TELEMEDICINE: false,

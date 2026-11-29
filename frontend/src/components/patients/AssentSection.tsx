@@ -1,3 +1,5 @@
+import HelpTip from "../ui/HelpTip";
+import { HELP } from "../../utils/helpTexts";
 import { useState } from "react";
 import { AlertCircle } from "lucide-react";
 import ErrorBanner from "../ui/ErrorBanner";
@@ -60,9 +62,12 @@ export default function AssentSection({
 
   return (
     <div className="mt-4 pt-4 border-t border-slate-100">
-      <p className="font-medium text-slate-700 text-sm mb-1">
-        Asentimiento del NNA
-      </p>
+      <div className="flex items-center gap-1 mb-1">
+        <p className="font-medium text-slate-700 text-sm">
+          Asentimiento del NNA
+        </p>
+        <HelpTip label="Asentimiento del NNA">{HELP.assent}</HelpTip>
+      </div>
       {ageBand && BAND_HINTS[ageBand] && (
         <p className="text-xs text-slate-500 mb-3">{BAND_HINTS[ageBand]}</p>
       )}

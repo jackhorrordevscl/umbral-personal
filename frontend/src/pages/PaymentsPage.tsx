@@ -21,6 +21,8 @@ import {
   type CredentialValidation,
 } from '../hooks/usePaymentAccount';
 import PasswordInput from "../components/ui/PasswordInput";
+import HelpTip from "../components/ui/HelpTip";
+import { HELP } from "../utils/helpTexts";
 
 // design.md "PaymentAccountService.assertWellFormed" / DTO
 // ValidateCredentialsDto: mismo formato que el backend exige (16-128
@@ -360,7 +362,10 @@ export default function PaymentsPage() {
             <CreditCard size={22} className="text-sage-600 dark:text-sage-400" />
           </div>
           <div>
-            <h3 className="font-medium text-slate-800">Cuenta de pagos (Flow)</h3>
+            <div className="flex items-center gap-1">
+              <h3 className="font-medium text-slate-800">Cuenta de pagos (Flow)</h3>
+              <HelpTip label="Cuenta de pagos (Flow)">{HELP.paymentAccount}</HelpTip>
+            </div>
             <p className="text-xs text-slate-500">
               Cada sesión se cobra directamente a tu cuenta, Umbral nunca custodia el dinero
             </p>

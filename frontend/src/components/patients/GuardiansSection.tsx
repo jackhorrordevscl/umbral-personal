@@ -1,3 +1,5 @@
+import HelpTip from "../ui/HelpTip";
+import { HELP } from "../../utils/helpTexts";
 import { useState } from "react";
 import { AlertCircle, Pencil, Plus, Trash2 } from "lucide-react";
 import ConfirmDialog from "../ui/ConfirmDialog";
@@ -95,9 +97,12 @@ export default function GuardiansSection({
   return (
     <div className="mt-4 pt-4 border-t border-slate-100">
       <div className="flex items-center justify-between mb-3">
-        <p className="font-medium text-slate-700 text-sm">
-          Representantes legales
-        </p>
+        <div className="flex items-center gap-1">
+          <p className="font-medium text-slate-700 text-sm">
+            Representantes legales
+          </p>
+          <HelpTip label="Representantes legales">{HELP.guardians}</HelpTip>
+        </div>
         {editing === null && canAdd && (
           <button
             type="button"

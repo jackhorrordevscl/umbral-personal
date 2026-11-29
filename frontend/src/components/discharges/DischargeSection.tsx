@@ -17,6 +17,8 @@ import type { TreatmentStatus } from "../../types/patient";
 import { downloadBlob } from "../../utils/download";
 import { getApiErrorMessage } from "../../utils/api-error";
 import { formatCalendarDate, formatChileShortDateTime } from "../../utils/datetime";
+import HelpTip from "../ui/HelpTip";
+import { HELP } from "../../utils/helpTexts";
 
 interface DischargeSectionProps {
   patientId: string;
@@ -119,7 +121,10 @@ export default function DischargeSection({
   return (
     <div className="mt-4 pt-4 border-t border-slate-100">
       <div className="flex items-center justify-between mb-3">
-        <p className="font-medium text-slate-700 text-sm">Cierre del tratamiento</p>
+        <div className="flex items-center gap-1">
+          <p className="font-medium text-slate-700 text-sm">Cierre del tratamiento</p>
+          <HelpTip label="Cierre del tratamiento">{HELP.discharge}</HelpTip>
+        </div>
         {canStart && (
           <button
             type="button"

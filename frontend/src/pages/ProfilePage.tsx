@@ -16,6 +16,8 @@ import {
 import WeeklyScheduleEditor from '../components/availability/WeeklyScheduleEditor';
 import BlockoutEditor from '../components/availability/BlockoutEditor';
 import PasswordInput from "../components/ui/PasswordInput";
+import HelpTip from "../components/ui/HelpTip";
+import { HELP } from "../utils/helpTexts";
 
 // El terapeuta comparte este link con sus pacientes -- antes había que armar
 // la URL a mano con el propio id de usuario (un UUID), que no es trivial de
@@ -53,7 +55,10 @@ function PublicBookingLinkCard({ profile }: { profile: Profile | undefined }) {
           <CalendarDays size={22} className="text-sage-600 dark:text-sage-400" />
         </div>
         <div>
-          <h3 className="font-medium text-slate-800">Link de auto-agenda</h3>
+          <div className="flex items-center gap-1">
+            <h3 className="font-medium text-slate-800">Link de auto-agenda</h3>
+            <HelpTip label="Link de auto-agenda">{HELP.bookingLink}</HelpTip>
+          </div>
           <p className="text-xs text-slate-500">
             Comparte este enlace con tus pacientes para que reserven sesiones directamente
           </p>
@@ -211,7 +216,10 @@ function PublicProfileCard({ profile }: { profile: Profile | undefined }) {
   return (
     <div className="card mb-6 break-inside-avoid">
       <div className="mb-6">
-        <h3 className="font-medium text-slate-800">Perfil público</h3>
+        <div className="flex items-center gap-1">
+          <h3 className="font-medium text-slate-800">Perfil público</h3>
+          <HelpTip label="Perfil público">{HELP.publicProfile}</HelpTip>
+        </div>
         <p className="text-xs text-slate-500">
           Visible en tu autoagenda pública, para que tus pacientes te conozcan antes de reservar
         </p>
@@ -358,7 +366,10 @@ function ProfessionalDataCard({ profile }: { profile: Profile | undefined }) {
   return (
     <div className="card mb-6 break-inside-avoid">
       <div className="mb-6">
-        <h3 className="font-medium text-slate-800">Datos profesionales</h3>
+        <div className="flex items-center gap-1">
+          <h3 className="font-medium text-slate-800">Datos profesionales</h3>
+          <HelpTip label="Datos profesionales">{HELP.professionalData}</HelpTip>
+        </div>
         <p className="text-xs text-slate-500">
           Se usan para firmar tus informes de alta. No se muestran en tu perfil público.
         </p>

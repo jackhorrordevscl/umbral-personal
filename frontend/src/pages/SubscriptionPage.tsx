@@ -8,6 +8,8 @@ import {
 import { formatChileDateOnly } from '../utils/datetime';
 import { getApiErrorMessage } from '../utils/api-error';
 import ErrorBanner from '../components/ui/ErrorBanner';
+import HelpTip from "../components/ui/HelpTip";
+import { HELP } from "../utils/helpTexts";
 
 const clp = new Intl.NumberFormat('es-CL', {
   style: 'currency',
@@ -130,7 +132,10 @@ export function SubscriptionScreen({
             <Wallet size={22} className="text-sage-600 dark:text-sage-400" />
           </div>
           <div>
-            <h3 className="font-medium text-slate-800">Plan mensual</h3>
+            <div className="flex items-center gap-1">
+              <h3 className="font-medium text-slate-800">Plan mensual</h3>
+              <HelpTip label="Plan mensual">{HELP.subscription}</HelpTip>
+            </div>
             <p className="text-xs text-slate-500">
               Cada pago suma 30 días a tu vencimiento; si pagas antes de vencer no pierdes días
             </p>

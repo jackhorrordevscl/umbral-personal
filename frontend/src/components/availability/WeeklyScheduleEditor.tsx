@@ -6,6 +6,8 @@ import ErrorBanner from '../ui/ErrorBanner';
 import { getApiErrorMessage } from '../../utils/api-error';
 import { isValidTimeString, minutesToTime, timeToMinutes } from '../../utils/availability';
 import { useSaveSchedule, useSchedule } from '../../hooks/useAvailability';
+import HelpTip from "../ui/HelpTip";
+import { HELP } from "../../utils/helpTexts";
 
 // sdd/patient-self-scheduling PR 4 (tasks.md 4.1, therapist-availability
 // Req: Weekly Recurring Schedule / Per-Therapist Session Duration): grilla
@@ -111,7 +113,10 @@ export default function WeeklyScheduleEditor() {
   return (
     <div className="card mb-6 break-inside-avoid">
       <div className="mb-6">
-        <h3 className="font-medium text-slate-800">Horario semanal</h3>
+        <div className="flex items-center gap-1">
+          <h3 className="font-medium text-slate-800">Horario semanal</h3>
+          <HelpTip label="Horario semanal">{HELP.weeklySchedule}</HelpTip>
+        </div>
         <p className="text-xs text-slate-500">
           Define tus bloques de disponibilidad recurrente y la duración de cada sesión.
         </p>

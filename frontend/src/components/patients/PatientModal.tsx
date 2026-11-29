@@ -14,8 +14,11 @@ import {
 import Modal from "../ui/Modal";
 import ErrorBanner from "../ui/ErrorBanner";
 import FormField from "../ui/FormField";
+import HelpTip from "../ui/HelpTip";
+import { HELP } from "../../utils/helpTexts";
 import {
   CONSENT_PURPOSE_LABELS,
+  CONSENT_PURPOSE_SCOPE,
   EMPTY_CONSENTS,
   FIELD_LABELS,
   type ConsentPurpose,
@@ -453,7 +456,10 @@ export default function PatientModal({ patient, initialTab, onClose }: PatientMo
               </div>
 
               <div className="mt-4 pt-4 border-t border-slate-100">
-                <p className="font-medium text-slate-700 text-sm mb-3">Consentimientos</p>
+                <div className="flex items-center gap-1 mb-3">
+                  <p className="font-medium text-slate-700 text-sm">Consentimiento informado</p>
+                  <HelpTip label="Consentimiento informado">{HELP.patientConsentsStatus}</HelpTip>
+                </div>
                 <div className="flex flex-wrap gap-2">
                   {(Object.keys(CONSENT_PURPOSE_LABELS) as ConsentPurpose[]).map((purpose) => (
                     <span
@@ -482,7 +488,10 @@ export default function PatientModal({ patient, initialTab, onClose }: PatientMo
               />
 
               <div className="mt-4 pt-4 border-t border-slate-100">
-                <p className="font-medium text-slate-700 text-sm mb-3">Documentos legales</p>
+                <div className="flex items-center gap-1 mb-3">
+                  <p className="font-medium text-slate-700 text-sm">Documentos legales</p>
+                  <HelpTip label="Documentos legales">{HELP.patientDocuments}</HelpTip>
+                </div>
                 {docError && (
                   <p className="text-red-500 dark:text-red-400 text-xs mb-3 flex items-center gap-1">
                     <AlertCircle size={11} /> {docError}
@@ -740,7 +749,11 @@ export default function PatientModal({ patient, initialTab, onClose }: PatientMo
                     onChange={(e) => setEditForm({ ...editForm, treatingDoctor: e.target.value })}
                   />
                 </FormField>
-                <FormField id="edit-defaultSessionAmount" label="Monto de sesión por defecto (CLP)">
+                <FormField
+                  id="edit-defaultSessionAmount"
+                  label="Monto de sesión por defecto (CLP)"
+                  help={HELP.sessionAmount}
+                >
                   <input
                     id="edit-defaultSessionAmount"
                     type="number"
@@ -757,7 +770,22 @@ export default function PatientModal({ patient, initialTab, onClose }: PatientMo
                     }
                   />
                 </FormField>
-                <div className="flex flex-wrap items-center gap-6 pt-2 md:col-span-2">
+                <div
+                  role="group"
+                  aria-labelledby="edit-consents-title"
+                  className="md:col-span-2 pt-2"
+                >
+                <div className="flex items-center gap-1 mb-1">
+                  <p id="edit-consents-title" className="font-medium text-slate-700 text-sm">
+                    Consentimiento informado
+                  </p>
+                  <HelpTip label="Consentimiento informado">{HELP.patientConsents}</HelpTip>
+                </div>
+                <p className="text-xs text-slate-500 mb-2">
+                  Marca solo los consentimientos que el paciente ya firmó. No indica la modalidad
+                  de atención.
+                </p>
+                <div className="flex flex-wrap items-center gap-6">
                   {(Object.keys(CONSENT_PURPOSE_LABELS) as ConsentPurpose[]).map((purpose) => (
                     <label
                       key={purpose}
@@ -771,9 +799,10 @@ export default function PatientModal({ patient, initialTab, onClose }: PatientMo
                         }
                         className="rounded-sm"
                       />
-                      {CONSENT_PURPOSE_LABELS[purpose]}
+                      Firmó consentimiento {CONSENT_PURPOSE_SCOPE[purpose]}
                     </label>
                   ))}
+                </div>
                 </div>
               </div>
               {isMinor && (

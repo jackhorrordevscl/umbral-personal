@@ -130,3 +130,44 @@ describe('PatientForm', () => {
     expect(screen.queryByRole('note')).not.toBeInTheDocument()
   })
 })
+
+describe('PatientForm: consentimiento informado', () => {
+  it('agrupa las casillas bajo el título "Consentimiento informado" y aclara que marcan una firma', () => {
+    renderForm()
+
+    const group = screen.getByRole('group', { name: 'Consentimiento informado' })
+    expect(group).toContainElement(
+      screen.getByLabelText('Firmó consentimiento para atención presencial'),
+    )
+    expect(group).toContainElement(screen.getByLabelText('Firmó consentimiento para telemedicina'))
+    expect(group).toHaveTextContent(/No indica la modalidad de atención/)
+  })
+
+  it('avisa cuando un consentimiento está marcado sin el documento firmado adjunto', () => {
+    renderForm({ consents: buildConsents({ TREATMENT: true }) })
+
+    expect(screen.getByRole('note')).toHaveTextContent(
+      /consentimiento para atención presencial pero no adjuntaste el documento firmado/,
+    )
+  })
+
+  it('no avisa cuando el consentimiento marcado tiene su documento adjunto', () => {
+    renderForm({
+      consents: buildConsents({ TREATMENT: true }),
+      stagedDocuments: [
+        { file: new File(['x'], 'consentimiento.pdf'), type: 'INFORMED_CONSENT' },
+      ],
+    })
+
+    expect(screen.queryByRole('note')).not.toBeInTheDocument()
+  })
+
+  it('muestra la ayuda del consentimiento al tocar el ícono "?"', async () => {
+    const user = userEvent.setup()
+    renderForm()
+
+    await user.click(screen.getByRole('button', { name: 'Ayuda: Consentimiento informado' }))
+
+    expect(screen.getByRole('tooltip')).toHaveTextContent(/no definen la modalidad de las sesiones/)
+  })
+})

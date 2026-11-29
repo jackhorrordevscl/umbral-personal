@@ -22,6 +22,8 @@ import { isValidTimeString } from '../utils/availability';
 import { getApiErrorMessage } from '../utils/api-error';
 import { activateOnKey } from '../utils/activate-on-key';
 import { ALLOWED_SUMMARY_EXTENSIONS } from '../utils/consultation-summary';
+import HelpTip from "../components/ui/HelpTip";
+import { HELP } from "../utils/helpTexts";
 
 // Sugerencia de usuarios: el resumen de sesión que el terapeuta sube desde
 // el modal de nueva consulta (ConsultationForm) aparece acá, atado a esta
@@ -521,7 +523,10 @@ export default function ConsultationsPage() {
       {showForm && (
         <div className="card mb-6">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="font-display text-xl text-slate-900">Registrar Sesión</h3>
+            <div className="flex items-center gap-1">
+              <h3 className="font-display text-xl text-slate-900">Registrar Sesión</h3>
+              <HelpTip label="Registrar sesión">{HELP.registerSession}</HelpTip>
+            </div>
             <button onClick={() => setShowForm(false)} className="text-slate-400 hover:text-slate-600" aria-label="Cerrar">
               <X size={20} />
             </button>
@@ -542,9 +547,12 @@ export default function ConsultationsPage() {
         >
             <div className="flex items-start justify-between mb-2">
               <div>
-                <h3 id="correct-consultation-title" className="font-display text-xl text-slate-900">
-                  Corregir Sesión
-                </h3>
+                <div className="flex items-center gap-1">
+                  <h3 id="correct-consultation-title" className="font-display text-xl text-slate-900">
+                    Corregir Sesión
+                  </h3>
+                  <HelpTip label="Corregir sesión">{HELP.correctSession}</HelpTip>
+                </div>
                 <p className="text-xs text-slate-500 mt-1">
                   La versión actual quedará guardada en el historial de esta sesión.
                 </p>

@@ -20,6 +20,8 @@ import {
   useEnableMfa,
   useDisableMfa,
 } from '../hooks/useMfa';
+import HelpTip from "../components/ui/HelpTip";
+import { HELP } from "../utils/helpTexts";
 
 // Compliance: TOTP no permite distinguir "dispositivos" reales (cualquier
 // app que escanee el mismo secreto es indistinguible para el backend) --
@@ -130,7 +132,10 @@ function MfaCard({
           <ShieldCheck size={22} className="text-sage-600 dark:text-sage-400" />
         </div>
         <div>
-          <h3 className="font-medium text-slate-800">Autenticación de dos factores</h3>
+          <div className="flex items-center gap-1">
+            <h3 className="font-medium text-slate-800">Autenticación de dos factores</h3>
+            <HelpTip label="Autenticación de dos factores">{HELP.mfa}</HelpTip>
+          </div>
           <p className="text-xs text-slate-500">{user?.email}</p>
         </div>
       </div>
@@ -284,7 +289,10 @@ function InviteCard() {
           <UserPlus size={22} className="text-sage-600 dark:text-sage-400" />
         </div>
         <div>
-          <h3 className="font-medium text-slate-800">Generar invitación</h3>
+          <div className="flex items-center gap-1">
+            <h3 className="font-medium text-slate-800">Generar invitación</h3>
+            <HelpTip label="Generar invitación">{HELP.invitation}</HelpTip>
+          </div>
           <p className="text-xs text-slate-500">
             Crea un código para que un nuevo profesional se registre en Umbral
           </p>
@@ -447,7 +455,10 @@ export default function SecurityPage() {
 
         {mfaHistory.length > 0 && (
           <div className="card mb-6 break-inside-avoid">
-            <h3 className="font-medium text-slate-800 mb-1">Historial de seguridad</h3>
+            <div className="flex items-center gap-1 mb-1">
+              <h3 className="font-medium text-slate-800">Historial de seguridad</h3>
+              <HelpTip label="Historial de seguridad">{HELP.securityHistory}</HelpTip>
+            </div>
             <p className="text-xs text-slate-500 mb-4">
               Cuándo y desde qué dispositivo se activó o desactivó el MFA de esta cuenta.
             </p>
@@ -478,7 +489,10 @@ export default function SecurityPage() {
               <Calendar size={22} className="text-sage-600 dark:text-sage-400" />
             </div>
             <div>
-              <h3 className="font-medium text-slate-800">Google Calendar</h3>
+              <div className="flex items-center gap-1">
+                <h3 className="font-medium text-slate-800">Google Calendar</h3>
+                <HelpTip label="Google Calendar">{HELP.googleCalendar}</HelpTip>
+              </div>
               <p className="text-xs text-slate-500">
                 Refleja tus sesiones agendadas en tu Google Calendar personal
               </p>

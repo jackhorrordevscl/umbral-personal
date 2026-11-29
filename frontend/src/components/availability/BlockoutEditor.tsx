@@ -12,6 +12,8 @@ import {
   useDeleteBlockout,
 } from '../../hooks/useAvailability';
 import type { BlockoutKind } from '../../api/availability';
+import HelpTip from "../ui/HelpTip";
+import { HELP } from "../../utils/helpTexts";
 
 // sdd/patient-self-scheduling PR 4 (tasks.md 4.2, therapist-availability Req:
 // Availability Blockouts, design.md Decision 4 "Blockout shape"): un
@@ -159,7 +161,10 @@ export default function BlockoutEditor() {
   return (
     <div className="card mb-6 break-inside-avoid">
       <div className="mb-6">
-        <h3 className="font-medium text-slate-800">Bloqueos de disponibilidad</h3>
+        <div className="flex items-center gap-1">
+          <h3 className="font-medium text-slate-800">Bloqueos de disponibilidad</h3>
+          <HelpTip label="Bloqueos de disponibilidad">{HELP.blockouts}</HelpTip>
+        </div>
         <p className="text-xs text-slate-500">
           Declara días u horarios en los que no atenderás — tienen prioridad sobre tu
           horario semanal.

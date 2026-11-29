@@ -195,7 +195,7 @@ describe('PatientModal — formularios (#295)', () => {
     renderModal()
 
     await user.click(await screen.findByRole('button', { name: 'Editar' }))
-    await user.click(screen.getByLabelText('Presencial'))
+    await user.click(screen.getByLabelText('Firmó consentimiento para atención presencial'))
     await user.type(screen.getByLabelText(/motivo de la modificación/i), 'Corrección de datos de contacto')
     await user.click(screen.getByRole('button', { name: 'Guardar cambios' }))
 
@@ -464,7 +464,7 @@ describe('PatientModal — pacientes NNA (bloque NNA, M5)', () => {
 
     await screen.findByRole('button', { name: 'Editar a Ana Pérez' })
     await user.click(screen.getByRole('button', { name: 'Editar' }))
-    await user.click(screen.getByLabelText('Presencial'))
+    await user.click(screen.getByLabelText('Firmó consentimiento para atención presencial'))
     await user.type(
       screen.getByLabelText(/motivo de la modificación/i),
       'Regularización del representante',
@@ -492,7 +492,7 @@ describe('PatientModal — pacientes NNA (bloque NNA, M5)', () => {
     renderModal()
 
     await user.click(screen.getByRole('button', { name: 'Editar' }))
-    await user.click(screen.getByLabelText('Telemedicina'))
+    await user.click(screen.getByLabelText('Firmó consentimiento para telemedicina'))
     await user.type(
       screen.getByLabelText(/motivo de la modificación/i),
       'Consentimiento de telemedicina',
