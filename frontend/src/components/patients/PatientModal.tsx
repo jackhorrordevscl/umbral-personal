@@ -42,7 +42,7 @@ import MinorStatusAlert from "./MinorStatusAlert";
 import { downloadPatientReport } from "../../api/reports";
 import { downloadBlob } from "../../utils/download";
 import { getApiErrorMessage } from "../../utils/api-error";
-import { formatRut } from "../../utils/rut";
+import { formatRut, normalizeRut, validateRut } from "../../utils/rut";
 import {
   formatCalendarDate,
   formatChileShortDate,
@@ -128,6 +128,10 @@ export default function PatientModal({ patient, initialTab, onClose }: PatientMo
   const [editConsents, setEditConsents] = useState<ConsentStatus>(
     patient.consents ?? EMPTY_CONSENTS,
   );
+  // Kept apart from editForm: it is shown formatted and only sent (normalized)
+  // when it actually changes, so records with an invalid stored DV (#289) stay
+  // editable.
+  const [editRut, setEditRut] = useState(formatRut(patient.rut));
   const [editReason, setEditReason] = useState("");
   const [editError, setEditError] = useState("");
 
@@ -172,6 +176,7 @@ export default function PatientModal({ patient, initialTab, onClose }: PatientMo
       treatingDoctor: selected.treatingDoctor,
       defaultSessionAmount: selected.defaultSessionAmount,
     });
+    setEditRut(formatRut(selected.rut));
     setEditConsents(selected.consents ?? EMPTY_CONSENTS);
     setEditGuardianId("");
     setEditReason("");
@@ -187,6 +192,11 @@ export default function PatientModal({ patient, initialTab, onClose }: PatientMo
     }
     if (editReason.trim().length < 10) {
       setEditError("El motivo debe tener al menos 10 caracteres");
+      return;
+    }
+    const rutChanged = normalizeRut(editRut) !== normalizeRut(selected.rut);
+    if (rutChanged && !validateRut(editRut)) {
+      setEditError("RUT inválido");
       return;
     }
     setEditError("");
@@ -214,7 +224,15 @@ export default function PatientModal({ patient, initialTab, onClose }: PatientMo
     });
 
     updateMutation.mutate(
-      { id: selected.id, data: { ...editForm, reason: editReason }, consentChanges },
+      {
+        id: selected.id,
+        data: {
+          ...editForm,
+          ...(rutChanged && { rut: normalizeRut(editRut) }),
+          reason: editReason,
+        },
+        consentChanges,
+      },
       {
         onSuccess: ({ patient: refreshed, failed }) => {
           setSelected((prev) => ({ ...prev, ...refreshed }));
@@ -631,6 +649,14 @@ export default function PatientModal({ patient, initialTab, onClose }: PatientMo
                     className="input-field"
                     value={editForm.fullName ?? ""}
                     onChange={(e) => setEditForm({ ...editForm, fullName: e.target.value })}
+                  />
+                </FormField>
+                <FormField id="edit-rut" label="RUT">
+                  <input
+                    id="edit-rut"
+                    className="input-field"
+                    value={editRut}
+                    onChange={(e) => setEditRut(formatRut(e.target.value))}
                   />
                 </FormField>
                 <FormField id="edit-birthDate" label="Fecha de nacimiento">

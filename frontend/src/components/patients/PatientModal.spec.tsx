@@ -239,6 +239,62 @@ describe('PatientModal — formularios (#295)', () => {
       expect.objectContaining({ birthDate: '1991-04-20' }),
     )
   })
+
+  // A mistyped RUT blocked registering the patient who really owns it: the
+  // backend accepts the RUT in PATCH (DV check, 409, history), but the edit tab
+  // did not offer the field.
+  it('allows correcting the RUT and sends it normalized in the PATCH', async () => {
+    mockedApi.patch.mockResolvedValue({ data: {} })
+    const user = userEvent.setup()
+    renderModal()
+
+    await user.click(await screen.findByRole('button', { name: 'Editar' }))
+    const rut = screen.getByLabelText('RUT')
+    expect(rut).toHaveValue('11.111.111-1')
+
+    await user.clear(rut)
+    await user.type(rut, '151414303')
+    expect(rut).toHaveValue('15.141.430-3')
+    await user.type(screen.getByLabelText(/motivo de la modificación/i), 'RUT mal ingresado al crear la ficha')
+    await user.click(screen.getByRole('button', { name: 'Guardar cambios' }))
+
+    await waitFor(() => expect(mockedApi.patch).toHaveBeenCalled())
+    expect(mockedApi.patch).toHaveBeenCalledWith(
+      '/patients/patient-1',
+      expect.objectContaining({ rut: '15141430-3' }),
+    )
+  })
+
+  it('rejects a RUT with an invalid check digit without calling the API', async () => {
+    const user = userEvent.setup()
+    renderModal()
+
+    await user.click(await screen.findByRole('button', { name: 'Editar' }))
+    const rut = screen.getByLabelText('RUT')
+    await user.clear(rut)
+    await user.type(rut, '151414309')
+    await user.type(screen.getByLabelText(/motivo de la modificación/i), 'RUT mal ingresado al crear la ficha')
+    await user.click(screen.getByRole('button', { name: 'Guardar cambios' }))
+
+    expect(await screen.findByText('RUT inválido')).toBeInTheDocument()
+    expect(mockedApi.patch).not.toHaveBeenCalled()
+  })
+
+  // Issue #289: records stored with an invalid DV must stay editable, so an
+  // untouched RUT is never sent.
+  it('does not send the RUT when it was not changed', async () => {
+    mockedApi.patch.mockResolvedValue({ data: {} })
+    const user = userEvent.setup()
+    renderModal()
+
+    await user.click(await screen.findByRole('button', { name: 'Editar' }))
+    await user.type(screen.getByLabelText('Teléfono'), '999')
+    await user.type(screen.getByLabelText(/motivo de la modificación/i), 'Corrección de datos de contacto')
+    await user.click(screen.getByRole('button', { name: 'Guardar cambios' }))
+
+    await waitFor(() => expect(mockedApi.patch).toHaveBeenCalled())
+    expect(mockedApi.patch.mock.calls[0][1]).not.toHaveProperty('rut')
+  })
 })
 
 // Bloque NNA (M5)
