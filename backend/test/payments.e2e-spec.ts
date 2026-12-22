@@ -339,6 +339,10 @@ describe('Payments (e2e)', () => {
     });
 
     it('el dueño (terapeuta A) sí puede modificar su propio cargo', async () => {
+      // Without this stub the order check reaches the real Flow sandbox.
+      jest
+        .spyOn(gateway, 'getOrderStatus')
+        .mockResolvedValue({ status: 'PENDING' });
       jest.spyOn(gateway, 'createOrder').mockResolvedValue({
         token: 'flow-token-e2e-updated',
         paymentUrl:
