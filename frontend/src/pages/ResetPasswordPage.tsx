@@ -56,7 +56,7 @@ export default function ResetPasswordPage() {
     return (
       <div className="min-h-screen bg-ink flex items-center justify-center p-8">
         <div className="bg-cream-50 rounded-2xl p-8 w-full max-w-md text-center">
-          <h2 className="font-display text-2xl text-slate-900 mb-2">Enlace inválido</h2>
+          <h1 className="font-display text-2xl text-slate-900 mb-2">Enlace inválido</h1>
           <ErrorBanner
             message="Este enlace de restablecimiento no es válido. Solicita uno nuevo."
             className="mb-6"
@@ -73,7 +73,7 @@ export default function ResetPasswordPage() {
     return (
       <div className="min-h-screen bg-ink flex items-center justify-center p-8">
         <div className="bg-cream-50 rounded-2xl p-8 w-full max-w-md text-center">
-          <h2 className="font-display text-2xl text-slate-900 mb-2">Contraseña actualizada</h2>
+          <h1 className="font-display text-2xl text-slate-900 mb-2">Contraseña actualizada</h1>
           <p className="text-slate-500 text-sm mb-6">
             Ya puedes iniciar sesión con tu nueva contraseña.
           </p>
@@ -89,7 +89,7 @@ export default function ResetPasswordPage() {
     <div className="min-h-screen bg-ink flex items-center justify-center p-8">
       <div className="bg-cream-50 rounded-2xl p-8 w-full max-w-md">
         <div className="mb-8">
-          <h2 className="font-display text-3xl text-slate-900">Restablecer contraseña</h2>
+          <h1 className="font-display text-3xl text-slate-900">Restablecer contraseña</h1>
           <p className="text-slate-500 text-sm mt-2">
             Elige una nueva contraseña para tu cuenta.
           </p>

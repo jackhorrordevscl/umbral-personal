@@ -13,6 +13,7 @@ import { useAuth } from "./context/useAuth";
 import { setUnauthorizedHandler } from "./api/client";
 import { toFromPath } from "./utils/redirect";
 import IdleManager from "./components/IdleManager";
+import PageTitle from "./components/PageTitle";
 import Layout from "./components/Layout";
 import ThemeToggle from "./components/ui/ThemeToggle";
 import { lazyWithRetry } from "./utils/lazy-with-retry";
@@ -197,6 +198,7 @@ export default function App() {
       <AuthProvider>
         <BrowserRouter>
           <SessionExpiredHandler />
+          <PageTitle />
           <IdleManager />
           <AppRoutes />
         </BrowserRouter>

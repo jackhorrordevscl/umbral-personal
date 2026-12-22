@@ -119,18 +119,21 @@ describe('a11y: authenticated pages', () => {
   it('DashboardPage has no axe violations', async () => {
     const { container } = renderPage(<DashboardPage />)
     await screen.findAllByText('Paciente de Prueba')
+    screen.getByRole('heading', { level: 1, name: /./ })
     await expectNoA11yViolations(container)
   })
 
   it('ConsultationsPage has no axe violations', async () => {
     const { container } = renderPage(<ConsultationsPage />)
     await screen.findByText('Paciente de Prueba')
+    screen.getByRole('heading', { level: 1, name: 'Consultas' })
     await expectNoA11yViolations(container)
   })
 
   it('PaymentsPage has no axe violations', async () => {
     const { container } = renderPage(<PaymentsPage />)
     await screen.findByRole('button', { name: /comenzar/i })
+    screen.getByRole('heading', { level: 1, name: 'Pagos' })
     await expectNoA11yViolations(container)
   })
 
@@ -138,6 +141,7 @@ describe('a11y: authenticated pages', () => {
     const { container } = renderPage(<PatientsPage />)
     // Both lists are in the DOM at once (CSS hides one); wait for rows to mount in each.
     expect(await screen.findAllByText('Paciente de Prueba')).toHaveLength(2)
+    screen.getByRole('heading', { level: 1, name: 'Pacientes' })
     await expectNoA11yViolations(container)
   })
 })

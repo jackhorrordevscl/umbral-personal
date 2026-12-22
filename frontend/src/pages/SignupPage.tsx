@@ -80,7 +80,7 @@ export default function SignupPage() {
     return (
       <div className="min-h-screen bg-ink flex items-center justify-center p-8">
         <div className="bg-cream-50 rounded-2xl p-8 w-full max-w-md text-center">
-          <h2 className="font-display text-2xl text-slate-900 mb-2">Revisa tu email</h2>
+          <h1 className="font-display text-2xl text-slate-900 mb-2">Revisa tu email</h1>
           <p className="text-slate-500 text-sm mb-6">
             Te enviamos un enlace de verificación. Haz clic en él para elegir tu contraseña y activar tu cuenta.
           </p>
@@ -116,7 +116,7 @@ export default function SignupPage() {
     <div className="min-h-screen bg-ink flex items-center justify-center p-8">
       <div className="bg-cream-50 rounded-2xl p-8 w-full max-w-md">
         <div className="mb-8">
-          <h2 className="font-display text-3xl text-slate-900">Crear cuenta</h2>
+          <h1 className="font-display text-3xl text-slate-900">Crear cuenta</h1>
           <p className="text-slate-500 text-sm mt-2">
             Regístrate como profesional dueño de tus propias fichas.
           </p>

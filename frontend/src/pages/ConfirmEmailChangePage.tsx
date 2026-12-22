@@ -47,7 +47,7 @@ export default function ConfirmEmailChangePage() {
 
         {status === 'success' && (
           <>
-            <h2 className="font-display text-2xl text-slate-900 mb-2">Email actualizado</h2>
+            <h1 className="font-display text-2xl text-slate-900 mb-2">Email actualizado</h1>
             <p className="text-slate-500 text-sm mb-6">
               Tu email fue actualizado. Ya puedes iniciar sesión con la nueva dirección.
             </p>
@@ -56,9 +56,9 @@ export default function ConfirmEmailChangePage() {
 
         {status === 'error' && (
           <>
-            <h2 className="font-display text-2xl text-slate-900 mb-2">
+            <h1 className="font-display text-2xl text-slate-900 mb-2">
               No se pudo confirmar
-            </h2>
+            </h1>
             <ErrorBanner message={error} className="mb-6" />
           </>
         )}

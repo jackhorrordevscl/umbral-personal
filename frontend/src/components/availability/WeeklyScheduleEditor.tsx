@@ -114,7 +114,7 @@ export default function WeeklyScheduleEditor() {
     <div className="card mb-6 break-inside-avoid">
       <div className="mb-6">
         <div className="flex items-center gap-1">
-          <h3 className="font-medium text-slate-800">Horario semanal</h3>
+          <h2 className="font-medium text-slate-800">Horario semanal</h2>
           <HelpTip label="Horario semanal">{HELP.weeklySchedule}</HelpTip>
         </div>
         <p className="text-xs text-slate-500">

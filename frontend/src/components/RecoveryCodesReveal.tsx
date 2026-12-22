@@ -32,9 +32,9 @@ export default function RecoveryCodesReveal({
 
   return (
     <div>
-      <h3 className="font-display text-2xl text-slate-900 mb-2">
+      <h2 className="font-display text-2xl text-slate-900 mb-2">
         Guarda tus códigos de recuperación
-      </h3>
+      </h2>
       <p className="text-slate-500 text-sm mb-6">
         Si pierdes el dispositivo con tu app autenticadora, vas a necesitar uno de
         estos 10 códigos para recuperar el acceso sin soporte técnico. Se muestran

@@ -77,7 +77,7 @@ export default function NotificationList({
           </div>
           <p className="text-xs text-slate-500 line-clamp-2">{notification.body}</p>
           <p className="text-[11px] text-slate-500">
-            {formatChileDateTime(notification.createdAt)}
+            {formatChileDateTime(notification.createdAt, { hour24: true })}
           </p>
         </button>
       </li>

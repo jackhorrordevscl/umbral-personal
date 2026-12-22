@@ -44,7 +44,7 @@ export default function ForgotPasswordPage() {
     return (
       <div className="min-h-screen bg-ink flex items-center justify-center p-8">
         <div className="bg-cream-50 rounded-2xl p-8 w-full max-w-md text-center">
-          <h2 className="font-display text-2xl text-slate-900 mb-2">Revisa tu email</h2>
+          <h1 className="font-display text-2xl text-slate-900 mb-2">Revisa tu email</h1>
           <p className="text-slate-500 text-sm mb-6">
             Si el email está registrado, vas a recibir un enlace para restablecer tu
             contraseña. El enlace vence en 30 minutos.
@@ -61,7 +61,7 @@ export default function ForgotPasswordPage() {
     <div className="min-h-screen bg-ink flex items-center justify-center p-8">
       <div className="bg-cream-50 rounded-2xl p-8 w-full max-w-md">
         <div className="mb-8">
-          <h2 className="font-display text-3xl text-slate-900">¿Olvidaste tu contraseña?</h2>
+          <h1 className="font-display text-3xl text-slate-900">¿Olvidaste tu contraseña?</h1>
           <p className="text-slate-500 text-sm mt-2">
             Ingresa tu email y te enviamos un enlace para restablecerla.
           </p>

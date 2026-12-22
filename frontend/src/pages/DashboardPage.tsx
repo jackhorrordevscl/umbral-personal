@@ -132,9 +132,9 @@ export default function DashboardPage() {
   return (
     <div className="p-4 md:p-8 short:md:p-5">
       <div className="mb-6 md:mb-8">
-        <h2 className="font-display text-2xl md:text-3xl text-slate-900">
+        <h1 className="font-display text-2xl md:text-3xl text-slate-900">
           Dashboard
-        </h2>
+        </h1>
         <p className="text-slate-500 text-sm mt-1">
           Hola, {user?.name ?? user?.email} —{" "}
           {formatChileLongDate(new Date())}
@@ -189,9 +189,9 @@ export default function DashboardPage() {
           {/* Pacientes recientes */}
           <div className="card p-4 md:p-6">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="font-display text-lg md:text-xl text-slate-900">
+              <h2 className="font-display text-lg md:text-xl text-slate-900">
                 Pacientes recientes
-              </h3>
+              </h2>
               <button
                 onClick={() => navigate("/patients")}
                 className="text-xs text-sage-600 dark:text-sage-400 hover:underline"
@@ -247,9 +247,9 @@ export default function DashboardPage() {
 
       {/* Origen de pacientes */}
       <div className="card p-4 md:p-6">
-        <h3 className="font-display text-lg md:text-xl text-slate-900">
+        <h2 className="font-display text-lg md:text-xl text-slate-900">
           Origen de pacientes
-        </h3>
+        </h2>
         <p className="text-slate-500 text-sm mt-1 mb-4">
           De dónde llegan tus pacientes: te ayuda a ver qué canal (redes,
           referidos, búsqueda directa) está funcionando mejor para captar

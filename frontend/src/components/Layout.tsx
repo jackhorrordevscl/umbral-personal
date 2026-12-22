@@ -37,6 +37,17 @@ export default function Layout() {
   }, []);
   const asideHidden = !isDesktop && !sidebarOpen;
 
+  useEffect(() => {
+    if (!sidebarOpen || isDesktop) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape' || e.defaultPrevented) return;
+      setSidebarOpen(false);
+      openButtonRef.current?.focus();
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [sidebarOpen, isDesktop]);
+
   const handleLogout = () => {
     logout();
     navigate('/login');
