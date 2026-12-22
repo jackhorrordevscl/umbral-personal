@@ -93,7 +93,7 @@ const hasAnyConsent = (p: Patient) => Boolean(p.consents?.TREATMENT || p.consent
 // resto de las filas (bug conocido, no es específico de esta librería). En
 // vez de eso, tabla y filas comparten el mismo `grid-template-columns`
 // inline (una sola fuente de verdad) con roles ARIA de tabla.
-const PATIENT_TABLE_COLUMNS = "minmax(200px,2fr) 130px minmax(140px,1fr) 150px 150px 110px";
+const PATIENT_TABLE_COLUMNS = "minmax(180px,2fr) 100px minmax(110px,1fr) 135px 132px 80px";
 const PATIENT_TABLE_ROW_HEIGHT = 76;
 // Altura estimada inicial de una card; la altura real se mide por fila
 // (useDynamicRowHeight) porque un valor fijo recortaba los botones de acción
@@ -131,11 +131,11 @@ function PatientTableRow({
       role="row"
       aria-rowindex={index + 2}
       style={{ ...style, gridTemplateColumns: PATIENT_TABLE_COLUMNS }}
-      className="grid items-center gap-4 px-6 border-b border-slate-50 hover:bg-cream-50 transition-colors"
+      className="grid items-center gap-3 px-4 border-b border-slate-50 hover:bg-cream-50 transition-colors"
     >
-      <div role="cell">
+      <div role="cell" className="min-w-0">
         <p className="font-medium text-slate-800">{p.fullName}</p>
-        <p className="text-xs text-slate-500">{p.email}</p>
+        <p className="text-xs text-slate-500 truncate" title={p.email ?? undefined}>{p.email}</p>
         <MinorStatusBadge patient={p} />
         <TreatmentStatusBadge status={closedStatus(p)} />
       </div>
@@ -655,13 +655,17 @@ export default function PatientsPage() {
         </div>
       )}
 
+      {/* The layout follows the available width, not the viewport: the sidebar
+          leaves less room than the breakpoint suggests. 53rem fits the columns
+          above plus gaps, padding and the list scrollbar. */}
+      <div className="@container">
       {/* Tabla desktop */}
-      <div className="hidden md:block card p-0 overflow-hidden" role="table" aria-label="Pacientes" aria-rowcount={filtered.length + 1}>
+      <div className="hidden @min-[53rem]:block card p-0 overflow-hidden" role="table" aria-label="Pacientes" aria-rowcount={filtered.length + 1}>
         <div
           role="row"
           aria-rowindex={1}
           style={{ gridTemplateColumns: PATIENT_TABLE_COLUMNS }}
-          className="grid gap-4 bg-slate-50 border-b border-slate-100 px-6"
+          className="grid gap-3 bg-slate-50 border-b border-slate-100 px-4"
         >
           <div role="columnheader" className="py-3 text-xs font-medium text-slate-500">Paciente</div>
           <div role="columnheader" className="py-3 text-xs font-medium text-slate-500">RUT</div>
@@ -689,7 +693,7 @@ export default function PatientsPage() {
       </div>
 
       {/* Cards móvil */}
-      <div className="relative md:hidden">
+      <div className="relative @min-[53rem]:hidden">
         {patientsLoading ? (
           <div className="card text-center py-8 text-slate-500 text-sm">
             Cargando pacientes...
@@ -712,6 +716,7 @@ export default function PatientsPage() {
         {!patientsLoading && filtered.length > 0 && (
           <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-linear-to-t from-cream-100 to-transparent" />
         )}
+      </div>
       </div>
 
       <PatientsPagination
