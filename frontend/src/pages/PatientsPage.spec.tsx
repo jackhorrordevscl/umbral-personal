@@ -247,7 +247,7 @@ describe('PatientsPage', () => {
         )
 
         const { container } = renderPatientsPage()
-        const cards = container.querySelector('[class~="md:hidden"]') as HTMLElement
+        const cards = container.querySelector('[class~="@min-[53rem]:hidden"]') as HTMLElement
         expect(await within(cards).findByText('Paciente Tarjeta')).toBeInTheDocument()
 
         expect(within(cards).getAllByRole('button', { name: /^ver detalle de /i })).toHaveLength(2)
@@ -278,7 +278,7 @@ describe('PatientsPage', () => {
       )
 
       const { container } = renderPatientsPage()
-      const cards = container.querySelector('[class~="md:hidden"]') as HTMLElement
+      const cards = container.querySelector('[class~="@min-[53rem]:hidden"]') as HTMLElement
       await within(cards).findByText('Paciente Tarjeta')
 
       const items = within(cards).getAllByRole('listitem')
