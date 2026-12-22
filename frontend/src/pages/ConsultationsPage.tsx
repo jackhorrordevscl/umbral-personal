@@ -532,6 +532,7 @@ export default function ConsultationsPage() {
             </button>
           </div>
           <ConsultationForm
+            initialPatient={selectedPatient}
             onSuccess={() => setShowForm(false)}
             onCancel={() => setShowForm(false)}
           />

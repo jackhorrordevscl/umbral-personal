@@ -30,6 +30,8 @@ interface ConsultationFormProps {
   initialDate?: string;
   /** Hora de sesión precargada (ej. desde el día seleccionado en el calendario). */
   initialTime?: string;
+  /** Paciente preseleccionado (ej. el que se está viendo en Consultas). */
+  initialPatient?: Patient;
   onSuccess: () => void;
   onCancel: () => void;
 }
@@ -41,6 +43,7 @@ interface ConsultationFormProps {
 export default function ConsultationForm({
   initialDate,
   initialTime,
+  initialPatient,
   onSuccess,
   onCancel,
 }: ConsultationFormProps) {
@@ -51,7 +54,7 @@ export default function ConsultationForm({
     sessionType: 'IN_PERSON',
   };
 
-  const [form, setForm] = useState(emptyForm);
+  const [form, setForm] = useState({ ...emptyForm, patientId: initialPatient?.id ?? '' });
   const [formError, setFormError] = useState('');
   const [summaryFile, setSummaryFile] = useState<File | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -64,7 +67,7 @@ export default function ConsultationForm({
   const [confirmReopen, setConfirmReopen] = useState(false);
 
   const [patientSearch, setPatientSearch] = useState('');
-  const [selectedPatient, setSelectedPatient] = useState<Patient | null>(null);
+  const [selectedPatient, setSelectedPatient] = useState<Patient | null>(initialPatient ?? null);
   const debouncedPatientSearch = useDebouncedValue(patientSearch.trim(), PATIENT_SEARCH_DEBOUNCE_MS);
   const isSearching = patientSearch.trim() !== '';
   const {

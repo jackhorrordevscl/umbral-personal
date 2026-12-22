@@ -44,6 +44,8 @@ const SubscriptionReturnPage = lazyWithRetry(
   () => import("./pages/SubscriptionReturnPage"),
 );
 
+const NotFoundPage = lazyWithRetry(() => import("./pages/NotFoundPage"));
+
 function RouteFallback() {
   return (
     <div className="flex items-center justify-center min-h-screen text-slate-500 text-sm">
@@ -150,6 +152,7 @@ function AppRoutes() {
             paciente sin cuenta, nunca detrás de PrivateRoute -- el visitante
             no está autenticado como terapeuta. */}
         <Route path="/book/:therapistId" element={<PublicBookingPage />} />
+        <Route path="*" element={<NotFoundPage />} />
 
         <Route
           element={

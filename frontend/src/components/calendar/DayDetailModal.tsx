@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { CalendarPlus } from 'lucide-react';
 import Modal from '../ui/Modal';
 import ConsultationForm from '../consultations/ConsultationForm';
-import { formatChileTime } from '../../utils/datetime';
+import { formatChileLongDate, formatChileTime } from '../../utils/datetime';
 import type { CalendarSession } from '../../api/consultations';
 
 interface DayDetailModalProps {
@@ -27,8 +27,8 @@ export default function DayDetailModal({ day, sessions, onClose }: DayDetailModa
   return (
     <Modal onClose={onClose} labelledBy="day-detail-title" className="max-w-lg p-6 max-h-[90vh] overflow-auto">
       <div className="flex items-start justify-between mb-4">
-        <h3 id="day-detail-title" className="font-display text-xl text-slate-900">
-          {day}
+        <h3 id="day-detail-title" className="font-display text-xl text-slate-900 first-letter:uppercase">
+          {formatChileLongDate(new Date(`${day}T12:00:00Z`))}
         </h3>
         <button
           type="button"
