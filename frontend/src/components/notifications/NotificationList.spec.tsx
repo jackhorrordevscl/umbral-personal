@@ -88,6 +88,12 @@ describe('NotificationList', () => {
     expect(props.onOpen).toHaveBeenCalledWith(notification)
   })
 
+  it('shows the time in 24h format', () => {
+    renderList({ notifications: [buildNotification({ createdAt: '2026-08-24T19:00:00.000Z' })] })
+
+    expect(screen.getByText(/15:00/)).toBeInTheDocument()
+  })
+
   it('agrupa las notificaciones de hoy bajo "Hoy" y el resto bajo "Anteriores"', () => {
     renderList({
       notifications: [

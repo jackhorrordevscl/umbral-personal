@@ -56,7 +56,7 @@ function PublicBookingLinkCard({ profile }: { profile: Profile | undefined }) {
         </div>
         <div>
           <div className="flex items-center gap-1">
-            <h3 className="font-medium text-slate-800">Link de auto-agenda</h3>
+            <h2 className="font-medium text-slate-800">Link de auto-agenda</h2>
             <HelpTip label="Link de auto-agenda">{HELP.bookingLink}</HelpTip>
           </div>
           <p className="text-xs text-slate-500">
@@ -128,7 +128,7 @@ function NameCard({ profile }: { profile: Profile | undefined }) {
   return (
     <div className="card mb-6 break-inside-avoid">
       <div className="mb-6">
-        <h3 className="font-medium text-slate-800">Nombre</h3>
+        <h2 className="font-medium text-slate-800">Nombre</h2>
         <p className="text-xs text-slate-500">Cómo te vas a identificar dentro de Umbral</p>
       </div>
       <form onSubmit={handleUpdateName} className="space-y-3">
@@ -217,7 +217,7 @@ function PublicProfileCard({ profile }: { profile: Profile | undefined }) {
     <div className="card mb-6 break-inside-avoid">
       <div className="mb-6">
         <div className="flex items-center gap-1">
-          <h3 className="font-medium text-slate-800">Perfil público</h3>
+          <h2 className="font-medium text-slate-800">Perfil público</h2>
           <HelpTip label="Perfil público">{HELP.publicProfile}</HelpTip>
         </div>
         <p className="text-xs text-slate-500">
@@ -367,7 +367,7 @@ function ProfessionalDataCard({ profile }: { profile: Profile | undefined }) {
     <div className="card mb-6 break-inside-avoid">
       <div className="mb-6">
         <div className="flex items-center gap-1">
-          <h3 className="font-medium text-slate-800">Datos profesionales</h3>
+          <h2 className="font-medium text-slate-800">Datos profesionales</h2>
           <HelpTip label="Datos profesionales">{HELP.professionalData}</HelpTip>
         </div>
         <p className="text-xs text-slate-500">
@@ -471,7 +471,7 @@ function EmailCard({ profile }: { profile: Profile | undefined }) {
   return (
     <div className="card mb-6 break-inside-avoid">
       <div className="mb-6">
-        <h3 className="font-medium text-slate-800">Email</h3>
+        <h2 className="font-medium text-slate-800">Email</h2>
         <p className="text-xs text-slate-500">Tu dirección de acceso actual</p>
       </div>
       <p className="text-sm text-slate-600 mb-4">{accountEmail}</p>
@@ -563,7 +563,7 @@ function PasswordCard() {
   return (
     <div className="card mb-6 break-inside-avoid">
       <div className="mb-6">
-        <h3 className="font-medium text-slate-800">Contraseña</h3>
+        <h2 className="font-medium text-slate-800">Contraseña</h2>
         <p className="text-xs text-slate-500">Cerrarás sesión al cambiarla, por seguridad</p>
       </div>
       <form onSubmit={handleUpdatePassword} className="space-y-3">
@@ -725,7 +725,7 @@ function AvatarCard({ profile }: { profile: Profile | undefined }) {
   return (
     <div className="card mb-6 break-inside-avoid">
       <div className="mb-6">
-        <h3 className="font-medium text-slate-800">Foto de perfil</h3>
+        <h2 className="font-medium text-slate-800">Foto de perfil</h2>
         <p className="text-xs text-slate-500">
           Se muestra en tu cuenta. Formatos aceptados: JPG, PNG, WEBP o GIF (máx. 5MB).
         </p>
@@ -776,7 +776,7 @@ export default function ProfilePage() {
   return (
     <div className="p-4 sm:p-8">
       <div className="mb-8">
-        <h2 className="font-display text-3xl text-slate-900">Perfil</h2>
+        <h1 className="font-display text-3xl text-slate-900">Perfil</h1>
         <p className="text-slate-500 text-sm mt-1">
           Actualiza tu nombre, tu email o tu contraseña
         </p>

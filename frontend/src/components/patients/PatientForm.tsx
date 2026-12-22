@@ -83,7 +83,7 @@ export default function PatientForm({
   return (
     <div className="card mb-6">
       <div className="flex items-center justify-between mb-4">
-        <h3 className="font-display text-xl text-slate-900">Nueva Ficha</h3>
+        <h2 className="font-display text-xl text-slate-900">Nueva Ficha</h2>
         <button onClick={onCancel} className="text-slate-400 hover:text-slate-600" aria-label="Cerrar">
           <X size={20} />
         </button>

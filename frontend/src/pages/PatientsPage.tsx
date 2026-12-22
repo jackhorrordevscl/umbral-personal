@@ -528,7 +528,7 @@ export default function PatientsPage() {
     <div className="p-4 md:p-8 short:md:p-5">
       <div className="flex items-center justify-between mb-6 md:mb-8">
         <div>
-          <h2 className="font-display text-2xl md:text-3xl text-slate-900">Pacientes</h2>
+          <h1 className="font-display text-2xl md:text-3xl text-slate-900">Pacientes</h1>
           <p className="text-slate-500 text-sm mt-1">
             {patientsLoading
               ? "Cargando..."

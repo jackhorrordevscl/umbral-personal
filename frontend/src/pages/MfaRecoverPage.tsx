@@ -47,7 +47,7 @@ export default function MfaRecoverPage() {
     return (
       <div className="min-h-screen bg-ink flex items-center justify-center p-8">
         <div className="bg-cream-50 rounded-2xl p-8 w-full max-w-md text-center">
-          <h2 className="font-display text-2xl text-slate-900 mb-2">MFA desactivado</h2>
+          <h1 className="font-display text-2xl text-slate-900 mb-2">MFA desactivado</h1>
           <p className="text-slate-500 text-sm mb-6">
             Ya puedes iniciar sesión con tu email y contraseña. Vas a tener que volver a
             configurar MFA en el próximo inicio de sesión.
@@ -64,7 +64,7 @@ export default function MfaRecoverPage() {
     <div className="min-h-screen bg-ink flex items-center justify-center p-8">
       <div className="bg-cream-50 rounded-2xl p-8 w-full max-w-md">
         <div className="mb-8">
-          <h2 className="font-display text-3xl text-slate-900">Recuperar acceso</h2>
+          <h1 className="font-display text-3xl text-slate-900">Recuperar acceso</h1>
           <p className="text-slate-500 text-sm mt-2">
             Si perdiste el dispositivo con tu app autenticadora, usa uno de tus 10
             códigos de recuperación para desactivar MFA.

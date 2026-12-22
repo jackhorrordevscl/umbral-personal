@@ -162,7 +162,7 @@ export default function BlockoutEditor() {
     <div className="card mb-6 break-inside-avoid">
       <div className="mb-6">
         <div className="flex items-center gap-1">
-          <h3 className="font-medium text-slate-800">Bloqueos de disponibilidad</h3>
+          <h2 className="font-medium text-slate-800">Bloqueos de disponibilidad</h2>
           <HelpTip label="Bloqueos de disponibilidad">{HELP.blockouts}</HelpTip>
         </div>
         <p className="text-xs text-slate-500">

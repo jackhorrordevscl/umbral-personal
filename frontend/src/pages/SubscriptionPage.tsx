@@ -120,7 +120,7 @@ export function SubscriptionScreen({
   return (
     <div className="p-4 md:p-8 short:md:p-5">
       <div className="mb-8">
-        <h2 className="font-display text-2xl md:text-3xl text-slate-900">Suscripción</h2>
+        <h1 className="font-display text-2xl md:text-3xl text-slate-900">Suscripción</h1>
         <p className="text-slate-500 text-sm mt-1">
           Tu acceso a Umbral se renueva con un pago mensual
         </p>
@@ -133,7 +133,7 @@ export function SubscriptionScreen({
           </div>
           <div>
             <div className="flex items-center gap-1">
-              <h3 className="font-medium text-slate-800">Plan mensual</h3>
+              <h2 className="font-medium text-slate-800">Plan mensual</h2>
               <HelpTip label="Plan mensual">{HELP.subscription}</HelpTip>
             </div>
             <p className="text-xs text-slate-500">

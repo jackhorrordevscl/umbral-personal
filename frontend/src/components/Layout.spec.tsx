@@ -108,3 +108,23 @@ describe('Layout (#298, #356)', () => {
     expect(screen.getByRole('main')).toHaveAttribute('id', 'main-content')
   })
 })
+
+describe('Layout: Escape on the side menu', () => {
+  const original = window.matchMedia
+  afterEach(() => {
+    window.matchMedia = original
+  })
+
+  it('closes the open mobile menu and returns focus to the opener', async () => {
+    mockMatchMedia(false)
+    const user = userEvent.setup()
+    renderLayout()
+    const opener = screen.getByRole('button', { name: 'Abrir menú' })
+    await user.click(opener)
+
+    await user.keyboard('{Escape}')
+
+    expect(getAside()).toHaveAttribute('inert')
+    expect(opener).toHaveFocus()
+  })
+})

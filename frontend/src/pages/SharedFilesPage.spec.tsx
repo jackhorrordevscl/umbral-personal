@@ -64,6 +64,12 @@ describe('SharedFilesPage — formularios y vista previa (#295)', () => {
     openSpy.mockRestore()
   })
 
+  it('names the search field for assistive technology', () => {
+    renderPage()
+
+    expect(screen.getByRole('textbox', { name: 'Buscar archivos' })).toBeInTheDocument()
+  })
+
   it('cancelar la subida reinicia el formulario', async () => {
     mockedApi.get.mockResolvedValue({ data: [] })
     const user = userEvent.setup()

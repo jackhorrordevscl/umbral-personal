@@ -32,7 +32,7 @@ export default function NotificationDetailModal({
         </button>
       </div>
       <p className="text-sm text-slate-700 whitespace-pre-wrap mb-3">{notification.body}</p>
-      <p className="text-xs text-slate-500 mb-5">{formatChileDateTime(notification.createdAt)}</p>
+      <p className="text-xs text-slate-500 mb-5">{formatChileDateTime(notification.createdAt, { hour24: true })}</p>
       <div className="flex justify-end gap-2">
         <button type="button" onClick={onClose} className="btn-secondary text-sm">
           Cerrar

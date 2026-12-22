@@ -262,7 +262,7 @@ export default function LoginPage() {
     return (
       <div className="min-h-screen bg-ink flex items-center justify-center p-8">
         <div className="bg-cream-50 rounded-2xl p-8 w-full max-w-md">
-          <h2 className="font-display text-3xl text-slate-900 mb-2">Cambio de contraseña requerido</h2>
+          <h1 className="font-display text-3xl text-slate-900 mb-2">Cambio de contraseña requerido</h1>
           <p className="text-slate-500 text-sm mb-6">
             Esta cuenta todavía usa la contraseña inicial. Elige una nueva contraseña para continuar.
           </p>
@@ -301,7 +301,7 @@ export default function LoginPage() {
     return (
       <div className="min-h-screen bg-ink flex items-center justify-center p-8">
         <div className="bg-cream-50 rounded-2xl p-8 w-full max-w-md">
-          <h2 className="font-display text-3xl text-slate-900 mb-2">Activación de MFA requerida</h2>
+          <h1 className="font-display text-3xl text-slate-900 mb-2">Activación de MFA requerida</h1>
           <p className="text-slate-500 text-sm mb-6">
             Tu cuenta requiere activar MFA para continuar. Escanea este código con tu
             app autenticadora.
@@ -357,7 +357,7 @@ export default function LoginPage() {
     return (
       <div className="min-h-screen bg-ink flex items-center justify-center p-8">
         <div className="bg-cream-50 rounded-2xl p-8 w-full max-w-md">
-          <h2 className="font-display text-3xl text-slate-900 mb-2">Verificación MFA</h2>
+          <h1 className="font-display text-3xl text-slate-900 mb-2">Verificación MFA</h1>
           <p className="text-slate-500 text-sm mb-6">
             Ingresa el código de 6 dígitos de tu app autenticadora
           </p>
@@ -420,7 +420,7 @@ export default function LoginPage() {
           </div>
 
           <div className="mb-10 text-center">
-            <h2 className="font-display text-3xl text-slate-900">Te damos la bienvenida</h2>
+            <h1 className="font-display text-3xl text-slate-900">Te damos la bienvenida</h1>
             <p className="text-slate-500 text-sm mt-2">
               Ingresa tus credenciales para acceder al sistema
             </p>

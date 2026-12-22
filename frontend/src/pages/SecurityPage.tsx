@@ -133,7 +133,7 @@ function MfaCard({
         </div>
         <div>
           <div className="flex items-center gap-1">
-            <h3 className="font-medium text-slate-800">Autenticación de dos factores</h3>
+            <h2 className="font-medium text-slate-800">Autenticación de dos factores</h2>
             <HelpTip label="Autenticación de dos factores">{HELP.mfa}</HelpTip>
           </div>
           <p className="text-xs text-slate-500">{user?.email}</p>
@@ -290,7 +290,7 @@ function InviteCard() {
         </div>
         <div>
           <div className="flex items-center gap-1">
-            <h3 className="font-medium text-slate-800">Generar invitación</h3>
+            <h2 className="font-medium text-slate-800">Generar invitación</h2>
             <HelpTip label="Generar invitación">{HELP.invitation}</HelpTip>
           </div>
           <p className="text-xs text-slate-500">
@@ -425,7 +425,7 @@ export default function SecurityPage() {
   return (
     <div className="p-4 sm:p-8">
       <div className="mb-8">
-        <h2 className="font-display text-3xl text-slate-900">Seguridad</h2>
+        <h1 className="font-display text-3xl text-slate-900">Seguridad</h1>
         <p className="text-slate-500 text-sm mt-1">
           Configura el doble factor de autenticación (MFA)
         </p>
@@ -456,7 +456,7 @@ export default function SecurityPage() {
         {mfaHistory.length > 0 && (
           <div className="card mb-6 break-inside-avoid">
             <div className="flex items-center gap-1 mb-1">
-              <h3 className="font-medium text-slate-800">Historial de seguridad</h3>
+              <h2 className="font-medium text-slate-800">Historial de seguridad</h2>
               <HelpTip label="Historial de seguridad">{HELP.securityHistory}</HelpTip>
             </div>
             <p className="text-xs text-slate-500 mb-4">
@@ -490,7 +490,7 @@ export default function SecurityPage() {
             </div>
             <div>
               <div className="flex items-center gap-1">
-                <h3 className="font-medium text-slate-800">Google Calendar</h3>
+                <h2 className="font-medium text-slate-800">Google Calendar</h2>
                 <HelpTip label="Google Calendar">{HELP.googleCalendar}</HelpTip>
               </div>
               <p className="text-xs text-slate-500">

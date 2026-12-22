@@ -350,7 +350,7 @@ export default function PaymentsPage() {
   return (
     <div className="p-4 md:p-8 short:md:p-5">
       <div className="mb-8">
-        <h2 className="font-display text-2xl md:text-3xl text-slate-900">Pagos</h2>
+        <h1 className="font-display text-2xl md:text-3xl text-slate-900">Pagos</h1>
         <p className="text-slate-500 text-sm mt-1">
           Conecta tu cuenta de Flow para cobrar tus sesiones en línea
         </p>
@@ -363,7 +363,7 @@ export default function PaymentsPage() {
           </div>
           <div>
             <div className="flex items-center gap-1">
-              <h3 className="font-medium text-slate-800">Cuenta de pagos (Flow)</h3>
+              <h2 className="font-medium text-slate-800">Cuenta de pagos (Flow)</h2>
               <HelpTip label="Cuenta de pagos (Flow)">{HELP.paymentAccount}</HelpTip>
             </div>
             <p className="text-xs text-slate-500">

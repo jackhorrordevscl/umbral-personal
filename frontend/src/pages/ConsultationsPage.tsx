@@ -501,7 +501,7 @@ export default function ConsultationsPage() {
     <div className="p-4 md:p-8 short:md:p-5">
       <div className="flex items-center justify-between mb-6 md:mb-8">
         <div>
-          <h2 className="font-display text-2xl md:text-3xl text-slate-900">Consultas</h2>
+          <h1 className="font-display text-2xl md:text-3xl text-slate-900">Consultas</h1>
           <p className="text-slate-500 text-sm mt-1">Registro clínico de sesiones</p>
         </div>
         <button onClick={() => setShowForm(!showForm)} aria-expanded={showForm} className="btn-primary flex items-center gap-2">
@@ -524,7 +524,7 @@ export default function ConsultationsPage() {
         <div className="card mb-6">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-1">
-              <h3 className="font-display text-xl text-slate-900">Registrar Sesión</h3>
+              <h2 className="font-display text-xl text-slate-900">Registrar Sesión</h2>
               <HelpTip label="Registrar sesión">{HELP.registerSession}</HelpTip>
             </div>
             <button onClick={() => setShowForm(false)} className="text-slate-400 hover:text-slate-600" aria-label="Cerrar">

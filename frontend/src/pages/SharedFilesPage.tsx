@@ -237,6 +237,7 @@ export default function SharedFilesPage() {
           <input
             type="text"
             placeholder="Buscar archivos..."
+            aria-label="Buscar archivos"
             value={search}
             onChange={e => setSearch(e.target.value)}
             className="input-field pl-9"

@@ -212,6 +212,9 @@ export default function PublicBookingPage() {
     return <BookingConfirmation variant="flowReturn" />;
   }
 
+  // The therapist name in ProfileCard is the page title when there is a profile.
+  const Heading = profile ? 'h2' : 'h1';
+
   return (
     <div className="min-h-screen bg-cream-100 px-3 pb-6 pt-16 sm:px-6 sm:py-6 lg:flex lg:items-center lg:py-12">
       <div
@@ -228,7 +231,7 @@ export default function PublicBookingPage() {
         )}
         <main className="card p-4 sm:p-6 min-w-0 xl:grid xl:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] xl:gap-x-10 xl:items-start">
           <div className="xl:col-span-2">
-            <h2 className="font-display text-2xl text-slate-900 mb-1">Agenda tu sesión</h2>
+            <Heading className="font-display text-2xl text-slate-900 mb-1">Agenda tu sesión</Heading>
             <p className="text-slate-500 text-sm mb-6">
               Elige un horario disponible para reservar.
             </p>

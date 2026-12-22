@@ -53,9 +53,9 @@ export default function VerifyEmailPage() {
       <div className="bg-cream-50 rounded-2xl p-8 w-full max-w-md">
         {!token && (
           <div className="text-center">
-            <h2 className="font-display text-2xl text-slate-900 mb-2">
+            <h1 className="font-display text-2xl text-slate-900 mb-2">
               No se pudo verificar
-            </h2>
+            </h1>
             <ErrorBanner
               message="Enlace de verificación inválido: falta el token."
               className="mb-6"
@@ -65,7 +65,7 @@ export default function VerifyEmailPage() {
 
         {token && done && (
           <div className="text-center">
-            <h2 className="font-display text-2xl text-slate-900 mb-2">Email verificado</h2>
+            <h1 className="font-display text-2xl text-slate-900 mb-2">Email verificado</h1>
             <p className="text-slate-500 text-sm mb-6">Ya puedes iniciar sesión.</p>
           </div>
         )}
@@ -73,7 +73,7 @@ export default function VerifyEmailPage() {
         {token && !done && (
           <>
             <div className="mb-8">
-              <h2 className="font-display text-3xl text-slate-900">Elige tu contraseña</h2>
+              <h1 className="font-display text-3xl text-slate-900">Elige tu contraseña</h1>
               <p className="text-slate-500 text-sm mt-2">
                 Al guardarla, tu email queda verificado y tu cuenta activa.
               </p>
