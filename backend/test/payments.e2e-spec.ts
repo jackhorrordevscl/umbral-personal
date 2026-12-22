@@ -350,6 +350,8 @@ describe('Payments (e2e)', () => {
           'https://sandbox.flow.cl/app/web/pay.php?token=flow-token-e2e-updated',
       });
 
+      createOrder.mockClear();
+
       const res = await request(app.getHttpServer())
         .patch(`/api/v1/payments/${groupIdA}`)
         .set('Authorization', `Bearer ${therapistAToken}`)
