@@ -339,17 +339,26 @@ describe('Payments (e2e)', () => {
     });
 
     it('el dueño (terapeuta A) sí puede modificar su propio cargo', async () => {
-      jest.spyOn(gateway, 'createOrder').mockResolvedValue({
+      // Without this stub the order check reaches the real Flow sandbox.
+      jest
+        .spyOn(gateway, 'getOrderStatus')
+        .mockResolvedValue({ status: 'PENDING' });
+      jest.spyOn(gateway, 'voidOrder').mockResolvedValue(undefined);
+      const createOrder = jest.spyOn(gateway, 'createOrder').mockResolvedValue({
         token: 'flow-token-e2e-updated',
         paymentUrl:
           'https://sandbox.flow.cl/app/web/pay.php?token=flow-token-e2e-updated',
       });
+
+      createOrder.mockClear();
 
       const res = await request(app.getHttpServer())
         .patch(`/api/v1/payments/${groupIdA}`)
         .set('Authorization', `Bearer ${therapistAToken}`)
         .send({ amount: 45000 })
         .expect(200);
+
+      expect(createOrder).toHaveBeenCalled();
 
       expect((res.body as { amount: number }).amount).toBe(45000);
     });
