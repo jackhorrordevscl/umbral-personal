@@ -343,7 +343,8 @@ describe('Payments (e2e)', () => {
       jest
         .spyOn(gateway, 'getOrderStatus')
         .mockResolvedValue({ status: 'PENDING' });
-      jest.spyOn(gateway, 'createOrder').mockResolvedValue({
+      jest.spyOn(gateway, 'voidOrder').mockResolvedValue(undefined);
+      const createOrder = jest.spyOn(gateway, 'createOrder').mockResolvedValue({
         token: 'flow-token-e2e-updated',
         paymentUrl:
           'https://sandbox.flow.cl/app/web/pay.php?token=flow-token-e2e-updated',
@@ -354,6 +355,8 @@ describe('Payments (e2e)', () => {
         .set('Authorization', `Bearer ${therapistAToken}`)
         .send({ amount: 45000 })
         .expect(200);
+
+      expect(createOrder).toHaveBeenCalled();
 
       expect((res.body as { amount: number }).amount).toBe(45000);
     });
