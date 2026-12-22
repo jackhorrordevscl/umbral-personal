@@ -6,6 +6,7 @@ interface DayCellProps {
   day: string;
   /** Si este día pertenece al mes actualmente visto (vs. spillover). */
   isCurrentMonth: boolean;
+  isToday: boolean;
   sessions: CalendarSession[];
   onClick: () => void;
 }
@@ -14,7 +15,7 @@ interface DayCellProps {
 // "DayCell.tsx: día número, chips de sesión, overflow +N más" (tasks.md 5.5).
 const MAX_VISIBLE_CHIPS = 3;
 
-export default function DayCell({ day, isCurrentMonth, sessions, onClick }: DayCellProps) {
+export default function DayCell({ day, isCurrentMonth, isToday, sessions, onClick }: DayCellProps) {
   const dayNumber = Number(day.split('-')[2]);
   const visible = sessions.slice(0, MAX_VISIBLE_CHIPS);
   const overflowCount = sessions.length - visible.length;
@@ -24,11 +25,20 @@ export default function DayCell({ day, isCurrentMonth, sessions, onClick }: DayC
       type="button"
       data-testid={`day-cell-${day}`}
       onClick={onClick}
+      aria-current={isToday ? 'date' : undefined}
       className={`min-h-24 p-1.5 border border-slate-100 text-left flex flex-col gap-1 hover:bg-cream-50 transition-colors ${
         isCurrentMonth ? 'bg-surface' : 'bg-slate-50 text-slate-400'
       }`}
     >
-      <span className={`text-xs font-medium ${isCurrentMonth ? 'text-slate-700' : 'text-slate-500'}`}>
+      <span
+        className={`text-xs font-medium ${
+          isToday
+            ? 'self-start min-w-5 h-5 px-1 rounded-full bg-sage-600 text-white flex items-center justify-center'
+            : isCurrentMonth
+              ? 'text-slate-700'
+              : 'text-slate-500'
+        }`}
+      >
         {dayNumber}
       </span>
       <div className="flex flex-col gap-0.5">

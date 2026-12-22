@@ -39,6 +39,20 @@ vi.mock('./pages/LoginPage', () => ({
 
 const user = { id: 'u1', email: 't@umbral.cl', role: 'THERAPIST', name: 'Ana' }
 
+describe('App — ruta inexistente', () => {
+  beforeEach(() => {
+    localStorage.clear()
+    window.history.replaceState(null, '', '/ruta-inexistente')
+  })
+
+  it('muestra una página 404 con salida al inicio', async () => {
+    render(<App />)
+
+    expect(await screen.findByRole('heading', { name: 'Página no encontrada' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Ir al inicio' })).toHaveAttribute('href', '/')
+  })
+})
+
 describe('App — redirección a login con state.from (issue #293)', () => {
   beforeEach(() => {
     localStorage.clear()

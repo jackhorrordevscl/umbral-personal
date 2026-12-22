@@ -1,4 +1,5 @@
 import DayCell from './DayCell';
+import { todayInChile } from '../../utils/datetime';
 import type { CalendarSession } from '../../api/consultations';
 
 interface MonthGridProps {
@@ -20,6 +21,8 @@ function monthOf(day: string): number {
 }
 
 export default function MonthGrid({ days, currentMonth, sessionsByDay, onDayClick }: MonthGridProps) {
+  const today = todayInChile();
+
   return (
     <div className="grid grid-cols-7 gap-px bg-slate-100 border border-slate-100 rounded-lg overflow-hidden">
       {WEEKDAY_LABELS.map((label) => (
@@ -34,6 +37,7 @@ export default function MonthGrid({ days, currentMonth, sessionsByDay, onDayClic
         <DayCell
           key={day}
           day={day}
+          isToday={day === today}
           isCurrentMonth={monthOf(day) === currentMonth}
           sessions={sessionsByDay[day] ?? []}
           onClick={() => onDayClick(day)}

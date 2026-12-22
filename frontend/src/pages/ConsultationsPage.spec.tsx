@@ -869,6 +869,24 @@ describe('ConsultationsPage — selector de pacientes en el servidor (#290)', ()
     expect(searches).toEqual(['Otra'])
   })
 
+  it('"Nueva consulta" preselecciona el paciente que se está viendo', async () => {
+    const user = userEvent.setup()
+    mockedApi.get.mockImplementation((url: string) => {
+      if (url === '/patients') {
+        return Promise.resolve({ data: { data: [other], total: 300, page: 1, pageSize: 20 } })
+      }
+      if (url === '/patients/patient-1') return Promise.resolve({ data: buildPatient() })
+      return Promise.resolve({ data: [] })
+    })
+
+    renderConsultationsPage('/consultations?patientId=patient-1')
+    await screen.findByRole('button', { name: /Paciente de Prueba/ })
+
+    await user.click(screen.getByRole('button', { name: /nueva consulta/i }))
+
+    expect(screen.getByRole('combobox', { name: /paciente/i })).toHaveValue('patient-1')
+  })
+
   it('un paciente que llega por ?patientId= y no está en la página cargada se resuelve por id', async () => {
     mockedApi.get.mockImplementation((url: string) => {
       if (url === '/patients') {

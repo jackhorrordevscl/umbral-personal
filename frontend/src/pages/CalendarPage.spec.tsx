@@ -313,6 +313,24 @@ describe('CalendarPage', () => {
     expect(sessionDateInput.value).toBe('2026-09-10')
   })
 
+  it('marca solo el día de hoy (Chile) en la grilla', async () => {
+    renderCalendarPage()
+
+    expect(await screen.findByTestId('day-cell-2026-09-15')).toHaveAttribute('aria-current', 'date')
+    expect(screen.getByTestId('day-cell-2026-09-14')).not.toHaveAttribute('aria-current')
+  })
+
+  it('el modal de día titula con la fecha larga, no con el formato ISO', async () => {
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
+
+    renderCalendarPage()
+    await user.click(await screen.findByTestId('day-cell-2026-09-10'))
+
+    expect(
+      await screen.findByRole('dialog', { name: 'jueves, 10 de septiembre de 2026' }),
+    ).toBeInTheDocument()
+  })
+
   it('el badge de Google Calendar solo muestra estado y enlaza a Seguridad, sin conectar/desconectar', async () => {
     mockGets([], baseCalendarStatus({ status: 'CONNECTED' }))
 
